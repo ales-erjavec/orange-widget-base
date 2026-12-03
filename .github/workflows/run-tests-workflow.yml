@@ -134,7 +134,7 @@ jobs:
       - name: Install Test Deps
         env:
           TEST_ENV: ${{ matrix.test-env }}
-          TEST_DEPS: wheel coverage
+          TEST_DEPS: wheel coverage git+https://github.com/ales-erjavec/orange-canvas-core.git@properties-restricted-pickle
         run: python -m pip install $TEST_DEPS $TEST_ENV
         shell: bash
 
