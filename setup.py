@@ -7,7 +7,7 @@ from setuptools.command.install import install
 
 NAME = 'orange-widget-base'
 VERSION = '4.30.0'
-ISRELEASED = False
+ISRELEASED = True
 # full version identifier including a git revision identifier for development
 # build/releases (this is filled/updated in `write_version_py`)
 FULLVERSION = VERSION
