@@ -413,6 +413,8 @@ widget.py:
             outputs: false
             qualified_name: false
             {cls.__module__}.{cls.__name__}: false
+            allowed_property_types: false
+            settings_pickle_types: false
         class `_Splitter`:
             def `sizeHint`:
                 sizeHint: false
@@ -972,6 +974,9 @@ utils/filedialogs.py:
         def `_relocate_recent_files`:
             recent_paths: false
     class `_RecentPathsWComboMixinBase`:
+        orangewidget.utils.filedialogs:RecentPath: false
+        Orange.widgets.utils.filedialogs:RecentPath: false
+        Orange.widgets.data.owfile:RecentPath: false
         def `_set_file_list`:
             (none): false
         def `update_file_list`:

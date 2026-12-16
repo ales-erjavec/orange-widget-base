@@ -297,6 +297,27 @@ class OWBaseWidget(QDialog, OWComponent, Report, ProgressBarMixin,
     messageActivated = Signal(Msg)
     messageDeactivated = Signal(Msg)
 
+    #: A list of qualified class/object names that can be saved/restored
+    #: using pickle protocol. If not listed here settings for widget will
+    #: not be saved/restored.
+    #: The qualified names must be formatted as ``{module_name}:{qualname}``
+    #: e.g ``"my.package:ClassName"``
+    #: Note that reconstructor functions etc. must be included if necessary.
+    #:
+    #: .. warning::
+    #:     This is a security-critical setting. Types listed here can be
+    #:     instantiated during unpickling of workflow files, and their
+    #:     ``__init__``/``__setstate__`` methods (or descriptors) may run
+    #:     arbitrary code. Only list types that are safe to construct from
+    #:     untrusted workflow files; never list functions, modules or
+    #:     types with side effects (e.g. anything from ``os``,
+    #:     ``subprocess``, or ``builtins`` such as ``eval``). A compromised
+    #:     or careless widget description can otherwise turn the restricted
+    #:     (safe) deserialization path into arbitrary code execution.
+    #:
+    #: .. versionadded:: 4.30.0
+    settings_pickle_types: list[str]
+
     savedWidgetGeometry = settings.Setting(None)
     controlAreaVisible = settings.Setting(True, schema_only=True)
 
@@ -609,6 +630,7 @@ class OWBaseWidget(QDialog, OWComponent, Report, ProgressBarMixin,
         properties["inputs"] = cls.get_signals("inputs")
         properties["outputs"] = cls.get_signals("outputs")
         properties["qualified_name"] = f"{cls.__module__}.{cls.__name__}"
+        properties["allowed_property_types"] = getattr(cls, "settings_pickle_types", ())
         return properties
 
     @classmethod
