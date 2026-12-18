@@ -107,7 +107,8 @@ class SimpleButton(QAbstractButton):
         if self.isDown():
             # Use default pressed flat button look
             painter.drawPrimitive(QStyle.PE_PanelButtonBevel, option)
-        elif option.state & (QStyle.State_MouseOver | QStyle.State_HasFocus):
+        elif option.state & (QStyle.State_MouseOver | QStyle.State_HasFocus) \
+                and option.state & QStyle.State_Enabled:
             flat_button_hover_background(painter, option)
 
         if not option.icon.isNull():
